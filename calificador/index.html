@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calificador de prospectos en 5 preguntas · Carlos Coder</title>
+<meta name="description" content="Plantilla gratuita: califica a tus últimos 10 prospectos de WhatsApp o DMs en 5 preguntas y descubre cuáles valían tu tiempo con un semáforo verde, amarillo y rojo.">
+<link rel="icon" href="../assets/img/carlos-coder.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="calificador.css">
+<script src="../assets/js/core.js" defer></script>
+<script src="calificador.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/carlos-coder.svg" alt=""><span>Carlos Coder</span></a>
+    <nav class="nav"><a href="../presentacion-de-venta/">Método Cero Caos</a></nav>
+  </div>
+</header>
+
+<main>
+  <!-- ENCUADRE -->
+  <section class="section intro">
+    <div class="container stack">
+      <p class="eyebrow">Plantilla gratuita · Método Cero Caos</p>
+      <h1 class="page-title">Descubre cuáles de tus últimos 10 prospectos valían tu tiempo.</h1>
+      <p class="lead">Pega lo que te escribieron por WhatsApp o DM, responde 5 preguntas por cada uno y mira tu semáforo: verde, amarillo o rojo.</p>
+      <ol class="clock" aria-label="Cómo usarla antes de las 11">
+        <li><b>10:00 · 5 min</b>Lee las 5 preguntas.</li>
+        <li><b>10:05 · 40 min</b>Cambia los ejemplos por tus 10 chats.</li>
+        <li><b>10:45</b>Ya tienes tu resultado.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- LAS 5 PREGUNTAS -->
+  <section class="section tint-bg" id="preguntas">
+    <div class="container stack">
+      <h2>Las 5 preguntas</h2>
+      <p class="lead">Cada una vale 0, 1 o 2. Si dudas entre dos puntajes, pon el más bajo. Mide lo que la persona <b>escribió</b>, no lo que imaginas.</p>
+      <div class="grid qgrid" id="guide"></div>
+      <div class="rule" aria-label="Regla del semáforo">
+        <div class="lv"><b>Verde</b><span>8 a 10 puntos</span><small>Valía tu tiempo</small></div>
+        <div class="la"><b>Amarillo</b><span>5 a 7 puntos</span><small>Falta un dato</small></div>
+        <div class="lr"><b>Rojo</b><span>0 a 4 puntos</span><small>No iba a comprar</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUS PROSPECTOS -->
+  <section class="section" id="prospectos">
+    <div class="container stack narrow">
+      <h2>Tus 10 prospectos</h2>
+      <p class="lead">Ya hay 10 ejemplos de una creadora que vende mentorías por DM, para que veas cómo se llena. Toca los números para cambiar un puntaje. Cuando lo entiendas, borra los ejemplos y pon los tuyos.</p>
+
+      <div class="summary" role="status" aria-live="polite">
+        <div class="sumcard">
+          <div class="lv"><strong id="nv">0</strong>Verdes</div>
+          <div class="la"><strong id="na">0</strong>Amarillos</div>
+          <div class="lr"><strong id="nr">0</strong>Rojos</div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+
+      <div class="btns">
+        <button class="ghost" id="clear" type="button">Borrar ejemplos y poner los míos</button>
+        <button class="ghost" id="restore" type="button">Volver a los ejemplos</button>
+      </div>
+
+      <div id="list" class="plist"></div>
+
+      <div class="btns">
+        <button class="ghost" id="add" type="button">+ Agregar prospecto</button>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn" id="see" type="button">Ver mi resultado</button>
+        <p class="small" id="seeHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="section tint-bg" id="resultado" hidden>
+    <div class="container stack narrow">
+      <p class="eyebrow">Tu resultado</p>
+      <h2 id="rTitle"></h2>
+      <p class="lead" id="rText"></p>
+
+      <div class="card insight" id="rWeak" hidden></div>
+
+      <div class="card exp" id="exportBox">
+        <h3>Llévalo a tu Notion, Sheets o Excel</h3>
+        <p class="small">Copia la tabla y pégala en la celda A1.</p>
+        <div class="btns"><button class="ghost" id="copyTable" type="button">Copiar mi tabla</button></div>
+        <p class="small ok" id="copyMsg" role="status"></p>
+      </div>
+
+      <!-- LA BRECHA + CAPTURA -->
+      <div class="gap">
+        <p class="eyebrow">Lo que esta plantilla no hace</p>
+        <h2>Ya sabes quién es buen prospecto. Falta lo que haces con eso.</h2>
+        <ul class="gaplist">
+          <li><i>1</i><span>No <b>captura</b> las respuestas por ti. Sigues copiando chat por chat.</span></li>
+          <li><i>2</i><span>No define el <b>mensaje</b> que recibe cada color.</span></li>
+          <li><i>3</i><span>No define el <b>paso siguiente</b>: qué envías hoy a un verde, qué preguntas a un amarillo y cómo cierras con un rojo sin perder tiempo.</span></li>
+        </ul>
+        <p>Eso lo resuelve el <b>camino de compra completo del Método Cero Caos</b>: captación automática, un mensaje por color y el paso siguiente de cada uno.</p>
+
+        <div class="leadbox" id="leadBox">
+          <form id="leadForm" novalidate>
+            <label for="wa"><b>¿Te escribo por WhatsApp con el siguiente paso para tus verdes?</b></label>
+            <div class="leadrow">
+              <input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+51 999 999 999" aria-describedby="waHelp">
+              <button class="btn" type="submit" id="leadBtn">Quiero el siguiente paso</button>
+            </div>
+            <input class="hp" type="text" name="web" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="small" id="waHelp">Solo tu WhatsApp. Lo uso para escribirte sobre este resultado. <a href="../politica-de-privacidad/">Política de privacidad</a>.</p>
+            <p class="small err" id="waErr" role="alert"></p>
+          </form>
+          <div class="done" id="leadDone" hidden>
+            <p><b>Listo, recibí tu resultado.</b> Te escribo por WhatsApp.</p>
+          </div>
+          <p class="or">¿Prefieres no esperar? <a class="direct" id="direct" href="#" target="_blank" rel="noopener">Escríbeme tú ahora por WhatsApp</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span><b>Carlos Coder</b> · carloscoder.com · @carloscoderr</span>
+    <nav class="legal-links" aria-label="Legal">
+      <a href="../politica-de-privacidad/">Privacidad</a>
+      <a href="../condiciones-del-servicio/">Condiciones</a>
+      <a href="../eliminacion-de-datos/">Eliminación de datos</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

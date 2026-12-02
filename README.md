@@ -36,3 +36,16 @@ carloscoder.com/
 - Capas CSS: `tokens < base < components < layout < deck < page`. Lo del proyecto siempre gana.
 - WhatsApp: `<a data-wa>`; el mensaje va en `<body data-wa-message="…">` o en el propio enlace. Número en `core.js`.
 - Un proyecto con presentación horizontal usa `<body class="deck">` + `deck.css` + `deck.js` (ver `presentacion de venta/`).
+
+## Calificador de prospectos (`/calificador/`) y captura de datos
+La página manda 3 eventos a `/api/lead` (función de Vercel en `api/lead.js`): `resultado`, `lead` (WhatsApp) y `escalo` (escribió a Carlos). Todos llevan el mismo `session_id`.
+`api/lead.js` los reenvía a la hoja de cálculo y al webhook. Variables de entorno en Vercel (Settings → Environment Variables):
+
+| Variable | Qué es |
+|---|---|
+| `SHEETS_URL` | URL `/exec` de la web app de Apps Script (`_integraciones/google-sheets.gs`) |
+| `SHEETS_SECRET` | La misma clave que `SECRET` en las propiedades del script |
+| `WEBHOOK_URL` | URL del webhook de la Coder App / CRM (opcional hasta que exista) |
+| `WEBHOOK_SECRET` | Se envía en el header `x-cc-secret` (opcional) |
+
+Si una variable falta, ese destino se omite. En local (doble clic) la página funciona, pero no envía datos.
