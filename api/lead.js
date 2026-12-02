@@ -4,14 +4,15 @@
    Las URLs quedan en variables de entorno de Vercel: nunca viajan al navegador.
    Si una variable no está definida, ese destino se omite. */
 
-const EVENTOS = new Set(["resultado", "lead", "escalo"]);
-const TEXTO = ["session_id", "pagina", "dispositivo", "utm_source", "utm_medium", "utm_campaign", "referrer", "detalle", "whatsapp"];
-const NUM = ["verdes", "amarillos", "rojos", "calificados", "propios"];
+const EVENTOS = new Set(["resultado", "uso", "lead", "escalo"]);
+const TEXTO = ["recurso", "session_id", "pagina", "dispositivo", "utm_source", "utm_medium", "utm_campaign", "referrer", "detalle", "whatsapp"];
+const NUM = ["verdes", "amarillos", "rojos", "calificados", "propios", "copiados"];
 
 function limpiar(b) {
   const o = { evento: String(b.evento || "") };
   for (const k of TEXTO) o[k] = String(b[k] ?? "").slice(0, 300);
   for (const k of NUM) o[k] = Math.max(0, Math.min(999, parseInt(b[k], 10) || 0));
+  o.recurso = o.recurso || "calificador";
   o.usa_ejemplos = b.usa_ejemplos === true;
   o.fecha = new Date().toISOString();
   return o;

@@ -35,17 +35,8 @@
   const blank=()=>({n:"",m:"",s:[null,null,null,null,null],ex:false});
   let data=EJ.map(mk);
 
-  /* sesión + origen */
-  const sid=(()=>{try{const k="cc_cal_sid";let v=sessionStorage.getItem(k);if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));sessionStorage.setItem(k,v)}return v}catch(e){return String(Date.now())+Math.random().toString(36).slice(2)}})();
-  const q=new URLSearchParams(location.search);
-  const origen={utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",referrer:document.referrer||""};
-
-  /* envío: nunca bloquea ni rompe la experiencia si falla */
-  function send(evento,extra){
-    const body=Object.assign({evento,session_id:sid,pagina:location.pathname,dispositivo:innerWidth<700?"movil":"escritorio"},origen,stats(),extra||{});
-    try{return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).then(r=>r.ok).catch(()=>false)}
-    catch(e){return Promise.resolve(false)}
-  }
+  /* envío compartido (assets/js/lead.js): nunca bloquea ni rompe la experiencia si falla */
+  const send=(evento,extra)=>CC.lead.send(evento,"calificador",Object.assign(stats(),extra||{}));
 
   function stats(){
     const ok=data.filter(done);
@@ -137,16 +128,10 @@
   $("direct").addEventListener("touchstart",()=>{$("direct").href=waLink()},{passive:true});
 
   /* lead */
-  function normalizar(v){
-    let d=v.replace(/[^\d+]/g,"");
-    if(d[0]!=="+"){d=d.replace(/\+/g,"");if(/^9\d{8}$/.test(d))d="51"+d}
-    const n=d.replace(/\D/g,"");
-    return n.length>=8&&n.length<=15?"+"+n:"";
-  }
   $("leadForm").addEventListener("submit",async e=>{
     e.preventDefault();
     if($("web").value)return;
-    const num=normalizar($("wa").value);
+    const num=CC.lead.normalizar($("wa").value);
     if(!num){$("waErr").textContent="Escribe tu WhatsApp con código de país, por ejemplo +51 999 999 999.";$("wa").focus();return}
     $("waErr").textContent="";$("leadBtn").disabled=true;$("leadBtn").textContent="Enviando...";
     await send("lead",{whatsapp:num});
