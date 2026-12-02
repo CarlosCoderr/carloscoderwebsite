@@ -6,7 +6,7 @@
 
 const EVENTOS = new Set(["resultado", "uso", "lead", "escalo"]);
 const TEXTO = ["recurso", "session_id", "pagina", "dispositivo", "utm_source", "utm_medium", "utm_campaign", "referrer", "detalle", "whatsapp"];
-const NUM = ["verdes", "amarillos", "rojos", "calificados", "propios", "copiados"];
+const NUM = ["verdes", "amarillos", "rojos", "calificados", "propios", "copiados", "puntaje"];
 
 function limpiar(b) {
   const o = { evento: String(b.evento || "") };

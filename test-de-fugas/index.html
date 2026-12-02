@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test de Fugas: ¿dónde se cae tu venta? · Carlos Coder</title>
+<meta name="description" content="Test gratuito de 10 puntos sobre tu oferta, tu landing y tu WhatsApp. Te da un puntaje y señala las 3 fugas principales entre que alguien te ve y te compra.">
+<link rel="icon" href="../assets/img/carlos-coder.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/captura.css">
+<link rel="stylesheet" href="fugas.css">
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/lead.js" defer></script>
+<script src="fugas.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/carlos-coder.svg" alt=""><span>Carlos Coder</span></a>
+    <nav class="nav"><a href="../presentacion-de-venta/">Método Cero Caos</a></nav>
+  </div>
+</header>
+
+<main>
+  <!-- ENCUADRE -->
+  <section class="section intro">
+    <div class="container stack">
+      <p class="eyebrow">Test gratuito · Método Cero Caos</p>
+      <h1 class="page-title">Test de Fugas: ¿dónde se cae tu venta?</h1>
+      <p class="lead">Marca los puntos que hoy sí cumples en tu oferta, tu landing y tu WhatsApp. Al terminar ves tu puntaje y las 3 fugas que más te cuestan ventas.</p>
+      <ol class="clock" aria-label="Cómo usarlo antes de las 11">
+        <li><b>10:00 · 8 min</b>Marca los 10 puntos con honestidad.</li>
+        <li><b>10:10</b>Ve tu puntaje y tus 3 fugas.</li>
+        <li><b>Antes de las 11</b>Anota cuál arreglas primero.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section class="section tint-bg" id="test">
+    <div class="container stack narrow">
+      <div class="progress" role="status" aria-live="polite">
+        <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+        <span id="count">0 de 10 marcados</span>
+      </div>
+      <p class="lead">Marca solo lo que <b>hoy</b> ya cumples. Si dudas, déjalo sin marcar.</p>
+
+      <form id="test-form" class="areas" novalidate></form>
+
+      <div class="cta-row">
+        <button class="btn" id="see" type="button">Ver mis fugas</button>
+        <p class="small" id="seeHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="section" id="resultado" hidden>
+    <div class="container stack narrow">
+      <p class="eyebrow">Tu resultado</p>
+      <div class="score" id="score" aria-live="polite"></div>
+      <div class="areabars" id="areaBars"></div>
+
+      <h2 id="fugasTitle">Tus 3 fugas principales</h2>
+      <div class="fugas" id="fugas"></div>
+
+      <div class="btns">
+        <button class="ghost" id="again" type="button">Volver a hacer el test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA BRECHA + CAPTURA -->
+  <section class="section tint-bg" id="brecha" hidden>
+    <div class="container stack narrow">
+      <div class="gap">
+        <p class="eyebrow">Lo que este test no hace</p>
+        <h2>Ya sabes dónde se cae tu venta. Falta saber cómo cerrarlo.</h2>
+        <ul class="gaplist">
+          <li><i>1</i><span>No te dice <b>cómo arreglar</b> cada fuga.</span></li>
+          <li><i>2</i><span>Es una autoevaluación: no revisa tu oferta, tu landing ni tu pauta tal como están hoy.</span></li>
+          <li><i>3</i><span>No define <b>en qué orden</b> arreglarlas para tu caso.</span></li>
+        </ul>
+        <div class="locks">
+          <div class="lock"><span aria-hidden="true">🔒</span><span>Diagnóstico de tu oferta.</span></div>
+          <div class="lock"><span aria-hidden="true">🔒</span><span>Diagnóstico de tu landing.</span></div>
+          <div class="lock"><span aria-hidden="true">🔒</span><span>Diagnóstico de tu camino de compra.</span></div>
+          <div class="lock"><span aria-hidden="true">🔒</span><span>Diagnóstico de tu pauta.</span></div>
+        </div>
+        <p>Eso lo resuelve el <b>Diagnóstico Cero Caos</b> y el método completo.</p>
+
+        <div class="leadbox" id="leadBox">
+          <form id="leadForm" novalidate>
+            <label for="wa"><b>¿Te escribo por WhatsApp con tu resultado y el siguiente paso?</b></label>
+            <div class="leadrow">
+              <input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+51 999 999 999" aria-describedby="waHelp">
+              <button class="btn" type="submit" id="leadBtn">Quiero el siguiente paso</button>
+            </div>
+            <input class="hp" type="text" name="web" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="small" id="waHelp">Solo tu WhatsApp. Lo uso para escribirte sobre este resultado. <a href="../politica-de-privacidad/">Política de privacidad</a>.</p>
+            <p class="small err" id="waErr" role="alert"></p>
+          </form>
+          <div class="done" id="leadDone" hidden>
+            <p><b>Listo, recibí tu resultado.</b> Te escribo por WhatsApp.</p>
+          </div>
+          <p class="or">¿Prefieres no esperar? <a class="direct" id="direct" href="#" target="_blank" rel="noopener">Escríbeme tú ahora por WhatsApp</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span><b>Carlos Coder</b> · carloscoder.com · @carloscoderr</span>
+    <nav class="legal-links" aria-label="Legal">
+      <a href="../politica-de-privacidad/">Privacidad</a>
+      <a href="../condiciones-del-servicio/">Condiciones</a>
+      <a href="../eliminacion-de-datos/">Eliminación de datos</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
