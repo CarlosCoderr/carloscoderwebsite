@@ -38,6 +38,8 @@ carloscoder.com/
 - Un proyecto con presentación horizontal usa `<body class="deck">` + `deck.css` + `deck.js` (ver `presentacion de venta/`).
 
 ## Lead magnets y captura de datos (`/calificador/`, `/mensajes-whatsapp/` y `/test-de-fugas/`)
+> **Estado:** `/calificador/` y `/mensajes-whatsapp/` están descartados por ahora (para más adelante): siguen en la carpeta pero **no están enlazados** desde la portada. Solo `/test-de-fugas/` y la calculadora están activos.
+
 La captura compartida vive en `assets/js/lead.js` (JS) y `assets/css/captura.css` (la brecha + caja de WhatsApp). Cada página llama `CC.lead.send(evento, recurso, extra)`; la columna `recurso` de la hoja dice de cuál viene.
 Las páginas mandan eventos (`resultado` o `uso`, `lead`, `escalo`) a `/api/lead` (función de Vercel en `api/lead.js`): `resultado`, `lead` (WhatsApp) y `escalo` (escribió a Carlos). Todos llevan el mismo `session_id`.
 `api/lead.js` los reenvía a la hoja de cálculo y al webhook. Variables de entorno en Vercel (Settings → Environment Variables):
