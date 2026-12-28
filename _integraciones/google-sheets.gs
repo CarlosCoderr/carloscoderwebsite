@@ -2,7 +2,7 @@
  * Recibe los eventos de /api/lead y los guarda en dos pestañas:
  *   - "Eventos": una fila por cada evento (resultado, lead, escalo). Historial completo.
  *   - "Embudo" : una fila por persona (session_id). Se actualiza sola: etapa y WhatsApp.
- *     La columna "recurso" dice de qué lead magnet viene (calificador, mensajes-whatsapp, test-fugas).
+ *     La columna "recurso" dice de qué lead magnet viene (calificador, mensajes-whatsapp).
  *
  * Instalación (5 min):
  *  1. Crea una hoja de Google nueva → Extensiones → Apps Script → pega este archivo.
@@ -41,7 +41,6 @@ function doPost(e) {
       if (n >= actual) eb.getRange(fila, 4).setValue(NOMBRE[n]);
       if (d.whatsapp) eb.getRange(fila, 5).setValue(d.whatsapp);
       if (d.copiados) eb.getRange(fila, 16).setValue(d.copiados);
-      if (d.recurso === "test-fugas") eb.getRange(fila, 17).setValue(d.puntaje);
       if (d.recurso === "calificador") eb.getRange(fila, 6, 1, 6).setValues([[d.verdes, d.amarillos, d.rojos, d.calificados, d.propios, d.usa_ejemplos]]);
     }
     return salida({ ok: true });
